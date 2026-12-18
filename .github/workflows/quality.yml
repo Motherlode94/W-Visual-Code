@@ -25,3 +25,6 @@ jobs:
           test -s dist/src/autocomplete.js
           test -s dist/src/autocomplete-ui.js
           test -s dist/style.css
+          test -s dist/_headers
+          test -s dist/vendor/monaco/vs/loader.js
+          test -s dist/vendor/monaco/vs/editor/editor.main.js

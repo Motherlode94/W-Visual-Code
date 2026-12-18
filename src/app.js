@@ -154,9 +154,9 @@ autocompletion=setupAutocomplete({
 
 // Optional Monaco enhancement only. Offline native textarea always works.
 async function loadMonaco(){try{
- const url='https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js';
+ const base=new URL('../vendor/monaco/vs',import.meta.url).href,url=base+'/loader.js';
  await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=url;script.onload=resolve;script.onerror=reject;document.head.append(script)});
- window.require.config({paths:{vs:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'}});
+ window.require.config({paths:{vs:base}});
  await new Promise((resolve,reject)=>window.require(['vs/editor/editor.main'],resolve,reject));
  monaco=window.monaco;
  codeEditor=monaco.editor.create($('monaco'),{theme:'vs-dark',automaticLayout:true,language:editorLanguage(active),fontSize:13,minimap:{enabled:true},tabSize:4,scrollBeyondLastLine:false,ariaLabel:'Éditeur de code'});

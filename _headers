@@ -1,0 +1,7 @@
+# W Visual Code : tout le code vient de ce dépôt, l'éditeur Monaco compris (vendor/monaco).
+# 'unsafe-inline' ne concerne que les styles (Monaco en écrit) ; font-src data: pour ses icônes ; worker-src pour ses workers.
+# Aucune requête ne part vers un autre site : le pont vers WarLike Engine passe par une fenêtre et postMessage.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
