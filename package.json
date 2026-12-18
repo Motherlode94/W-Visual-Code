@@ -1,6 +1,6 @@
 {
   "name": "warlike-visual-code",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Standalone browser IDE with an optional consent-based WarLike Engine script bridge",

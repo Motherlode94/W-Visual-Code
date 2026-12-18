@@ -5,7 +5,7 @@
 ## Première version
 - Interface à trois panneaux : explorateur de fichiers et projets, onglets de code au centre, plan de fichier sur la droite.
 - WarScript (`.wls`), C#, JS/TS, Python, C/C++, JSON, HTML, CSS et Markdown.
-- Monaco Editor chargé de manière facultative ; repli sur un éditeur texte natif lorsque le CDN est indisponible.
+- Monaco Editor chargé de manière facultative ; repli sur un éditeur texte natif s'il ne se charge pas.
 - Création, renommage et suppression de fichiers, import de plusieurs fichiers, recherche par nom ou contenu.
 - Sauvegarde locale avec `localStorage`, téléchargement de fichier, export/import de projet `.wvc.json` (v1, pas de ZIP ni synchronisation cloud).
 - Analyse légère des délimiteurs/chaînes et du JSON ; **pas de compilation complète** dans l’éditeur autonome.
@@ -17,7 +17,7 @@
 - **C# / JS / TS / Python / C/C++** : mots-clés et symboles déclarés dans les autres fichiers du projet. Ceci est une aide à la saisie, **pas un LSP ni un compilateur**.
 - **Monaco** : suggestions contextuelles au clavier et après un point, sur la base du fichier actif.
 - **Éditeur de secours hors ligne** : suggestions dès deux caractères ou `Ctrl+Espace`, navigation avec flèches, validation avec Entrée/Tab, fermeture avec Échap ; snippets avec positionnement du curseur.
-- Les suggestions sont calculées **en local**, sans exécuter de scripts ni transmettre le projet à un service externe. Monaco lui-même reste optionnel et est actuellement récupéré via CDN lorsqu'il est disponible.
+- Les suggestions sont calculées **en local**, sans exécuter de scripts ni transmettre le projet à un service externe. Monaco lui-même reste optionnel ; il est rangé dans `vendor/monaco` et n'est plus récupéré d'un CDN.
 - Les API qui n'appartiennent qu'au C# natif, telles que `GetComponent<T>()`, ne sont pas présentées comme étant exécutables dans WarScript `.wls`.
 
 ## Intégration facultative avec WarLike Engine
@@ -40,3 +40,10 @@ Cloudflare Pages : répertoire de sortie `dist` ; build `npm run build`. Applica
 
 ## Roadmap
 Projets multi-dossiers et restauration robuste via IndexedDB, monorepo TS/C#, navigation symbolique et diagnostics WarScript provenant du compilateur réel, synchronisation bidirectionnelle sur demande avec révisions/conflits, LSP local/cloud selon consentement, gestionnaire de packages, Git intégré, diff et débogage distant dans Engine. Les fonctions nécessitant le runtime natif doivent préserver le modèle de confiance d’Engine.
+
+## Sécurité et vérification — version 0.3.0
+
+- Monaco Editor 0.52.2 est copié du paquet npm dans `vendor/monaco` (14 Mo, licence MIT, `THIRD_PARTY_NOTICES.md`) : l'éditeur complet, coloration et diagnostics compris, fonctionne sans connexion.
+- Politique de sécurité dans `_headers` : seul le code de ce dépôt s'exécute, aucune requête ne part vers un autre site. `npm run build` copie `vendor/` et `_headers` dans `dist/`.
+- `npm test` vérifie aussi cette politique (`tests/policy.test.mjs`).
+- Les règles du dépôt sont dans `AGENTS.md`.
